@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe1ec, #e8d9ff, #d9f3ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    text-align: center;
+    padding: 20px;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.75);
+    border: 2px solid white;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(120,80,130,0.18);
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small-title {
+    color: #a45b9d;
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 55px);
+    color: #e65b94;
+    line-height: 1.2;
+    text-shadow: 2px 3px 8px #f8c5dc;
+}
+
+.name {
+    color: #9362c9;
+    font-size: clamp(27px, 6vw, 40px);
+    margin-top: 12px;
+}
+
+.cake {
+    font-size: 85px;
+    margin: 20px 0;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.message {
+    color: #69536d;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 15px auto 25px;
+}
+
+button {
+    background: linear-gradient(45deg, #f17aa9, #ae7ae8);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px #d9b4df;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.surprise {
+    display: none;
+    margin-top: 25px;
+    color: #a64f91;
+    font-size: 19px;
+    line-height: 1.7;
+    animation: appear 0.8s ease;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #ad83a9;
+    font-size: 13px;
+}
+
+.balloon {
+    position: fixed;
+    font-size: 45px;
+    animation: float 5s ease-in-out infinite;
+    z-index: 1;
+}
+
+.b1 { top: 8%; left: 5%; }
+.b2 { top: 15%; right: 5%; animation-delay: 1s; }
+.b3 { bottom: 8%; left: 7%; animation-delay: 2s; }
+.b4 { bottom: 10%; right: 7%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 18px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .cake {
+        font-size: 70px;
+    }
+
+    .balloon {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="balloon b1">🎈</div>
+<div class="balloon b2">🎈</div>
+<div class="balloon b3">🎀</div>
+<div class="balloon b4">🎈</div>
+
+<div class="container">
+
+    <div class="small-title">A special day for someone special ✨</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <!-- Change the name here -->
+    <div class="name">Dear Bestie 💗</div>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+        May your day be filled with endless happiness,
+        beautiful memories, lots of laughter and
+        everything your heart wishes for. 💕
+        <br><br>
+        Keep shining, keep smiling and never stop
+        being your wonderful self!
+    </p>
+
+    <button onclick="showSurprise()">
+        Click for a Surprise 🎁
+    </button>
+
+    <div class="surprise" id="surprise">
+        🎉 SURPRISE! 🎉
+        <br>
+        You deserve all the happiness in the world.
+        <br>
+        May this year be your most beautiful chapter yet!
+        <br>
+        Sending you lots of love! 💖
+        <br><br>
+        🥳🎂💐✨
+    </div>
+
+    <div class="footer">
+        Made with 💗 just for you
+    </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+let animationId;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createConfetti() {
+    pieces = [];
+
+    const colors = [
+        "#ff5e9c", "#a878e8", "#ffd166",
+        "#70d6ff", "#ff8fab", "#b8e986"
+    ];
+
+    for (let i = 0; i < 160; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 9 + 4,
+            speed: Math.random() * 3 + 2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            drift: Math.random() * 2 - 1
+        });
+    }
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach((p) => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2,
+                     p.size, p.size * 0.6);
+
+        ctx.restore();
+
+        p.y += p.speed;
+        p.x += p.drift;
+        p.rotation += 3;
+
+        if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    animationId = requestAnimationFrame(animateConfetti);
+}
+
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    createConfetti();
+
+    cancelAnimationFrame(animationId);
+    animateConfetti();
+}
+
+// Initial celebration
+createConfetti();
+animateConfetti();
+</script>
+
+</body>
+</html>
